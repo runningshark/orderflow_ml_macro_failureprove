@@ -82,7 +82,7 @@ def say(name, ok, detail):
     print("%s  %s：%s" % ("通过" if ok else "没通过", name, detail), flush=True)
 
 
-MAIN = dump_main(X) if (WANT & {1, 2, 3, 4}) else None
+MAIN = dump_main(X) if (WANT & {1, 2, 3, 4, 5}) else None
 
 # ---------- 1. 未来函数 ----------
 if 1 in WANT:
@@ -195,6 +195,12 @@ if WANT & {2, 3, 4, 5, 6, 7}:
             j = J[r[1]]
             QV[i][j], NT[i][j], TQ[i][j] = float(r[3]), float(r[4]), float(r[5])
     UNI = [set(U.get(qk(d), ())) for d in DAYS]
+    BV = {}
+    with open(os.path.join(DATA, "bvol_daily.csv")) as f:
+        rd = csv.reader(f)
+        next(rd)
+        for r in rd:
+            BV[r[0]] = float(r[1])
     START, LAST, SPLIT = datetime.date(2020, 4, 1), datetime.date(2026, 10, 31), datetime.date(2024, 1, 1)
 
     def last_valid(j, k):
@@ -311,13 +317,6 @@ if 2 in WANT:
                 out.append((s, t, rr[2], d, rr[0], rr[1]))
                 busy = rr[2]
         return out
-
-    BV = {}
-    with open(os.path.join(DATA, "bvol_daily.csv")) as f:
-        rd = csv.reader(f)
-        next(rd)
-        for r in rd:
-            BV[r[0]] = float(r[1])
 
     def r_v1():
         out = []
